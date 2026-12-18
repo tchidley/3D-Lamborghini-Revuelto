@@ -1,1 +1,293 @@
 
+
+
+
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(ellipse at 50% 40%, #24204d 0%, #100f28 48%, #050611 100%);
+}
+
+.garage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  min-height: 500px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ceiling-light {
+  position: absolute;
+  top: 0;
+  left: 15%;
+  width: 70%;
+  height: 3px;
+  background: #65dfff;
+  box-shadow: 0 0 15px #35cfff, 0 0 40px #35cfff;
+  opacity: .8;
+}
+
+.floor {
+  position: absolute;
+  left: -20%;
+  bottom: -25%;
+  width: 140%;
+  height: 60%;
+  transform: perspective(500px) rotateX(58deg);
+  transform-origin: top;
+  background-image:
+    linear-gradient(rgba(62, 128, 255, .18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(62, 128, 255, .18) 1px, transparent 1px);
+  background-size: 65px 65px;
+  border-top: 1px solid rgba(91, 180, 255, .3);
+  z-index: 1;
+}
+
+.title {
+  position: absolute;
+  top: 7%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  text-align: center;
+  width: 90%;
+}
+
+.title h1 {
+  margin: 0;
+  font-size: clamp(22px, 4vw, 44px);
+  letter-spacing: .18em;
+  font-weight: 800;
+  text-shadow: 0 0 18px rgba(80, 190, 255, .55);
+}
+
+.title p {
+  color: #9ca9d8;
+  font-size: 11px;
+  letter-spacing: .45em;
+  margin-top: 12px;
+}
+
+/* Portal on the left, in front of the car */
+.portal {
+  position: absolute;
+  left: 19%;
+  bottom: 22%;
+  width: clamp(130px, 19vw, 245px);
+  height: clamp(210px, 34vw, 390px);
+  z-index: 3;
+  transform: translateX(-50%);
+  transition: opacity .4s, filter .4s;
+}
+
+.portal-ring {
+  position: absolute;
+  inset: 0;
+  border: 5px solid #38dfff;
+  border-radius: 50%;
+  box-shadow:
+    0 0 12px #38dfff,
+    0 0 30px #168dff,
+    inset 0 0 20px #168dff;
+  animation: portalPulse 3s ease-in-out infinite;
+}
+
+.portal-inner {
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse, rgba(85, 40, 255, .65), rgba(12, 8, 40, .92) 70%);
+  box-shadow: inset 0 0 35px #348dff;
+  overflow: hidden;
+}
+
+.portal-inner::before,
+.portal-inner::after {
+  content: "";
+  position: absolute;
+  inset: 15%;
+  border: 2px solid rgba(83, 218, 255, .7);
+  border-radius: 50%;
+  animation: portalSpin 8s linear infinite;
+}
+
+.portal-inner::after {
+  inset: 28%;
+  animation-direction: reverse;
+  animation-duration: 5s;
+}
+
+@keyframes portalPulse {
+  0%, 100% { filter: brightness(.85); }
+  50% { filter: brightness(1.5); }
+}
+
+@keyframes portalSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Lamborghini */
+.car-wrap {
+  position: absolute;
+  z-index: 4;
+  left: 57%;
+  bottom: 17%;
+  width: min(950px, 85vw);
+  transform: translateX(-50%);
+  transition: filter .3s;
+}
+
+.car {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .55));
+  transition: filter .3s, transform .3s;
+}
+
+.car.engine-on {
+  filter:
+    drop-shadow(0 12px 18px rgba(0, 0, 0, .55))
+    brightness(1.08);
+}
+
+.headlights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s;
+  background:
+    linear-gradient(12deg, transparent 45%, rgba(190, 235, 255, .18) 50%, transparent 56%);
+  mix-blend-mode: screen;
+}
+
+.car-wrap.lights-on .headlights {
+  opacity: 1;
+}
+
+/* Controls */
+.controls {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 95%;
+  z-index: 10;
+}
+
+button {
+  padding: 12px 18px;
+  border: 1px solid rgba(89, 206, 255, .65);
+  border-radius: 4px;
+  color: white;
+  background: rgba(12, 20, 48, .85);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: .12em;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover,
+button.active {
+  background: rgba(38, 139, 205, .45);
+  box-shadow: 0 0 15px rgba(56, 205, 255, .5);
+}
+
+.speedometer {
+  position: absolute;
+  right: 5%;
+  top: 30%;
+  z-index: 8;
+  text-align: center;
+  border: 1px solid rgba(75, 190, 255, .4);
+  padding: 15px 20px;
+  background: rgba(7, 12, 32, .7);
+  min-width: 105px;
+}
+
+.speed-number {
+  font-size: 32px;
+  font-weight: bold;
+  color: #70dfff;
+}
+
+.speed-label {
+  font-size: 9px;
+  letter-spacing: .2em;
+  color: #9ca9d8;
+}
+
+.status {
+  position: absolute;
+  left: 5%;
+  top: 30%;
+  z-index: 8;
+  color: #9ca9d8;
+  font-size: 10px;
+  letter-spacing: .15em;
+}
+
+.status span {
+  color: #66e7ff;
+}
+
+.portal.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+  .portal {
+    left: 17%;
+    bottom: 28%;
+  }
+
+  .car-wrap {
+    left: 57%;
+    bottom: 23%;
+    width: 95vw;
+  }
+
+  .speedometer {
+    top: 23%;
+    right: 4%;
+    transform: scale(.8);
+    transform-origin: top right;
+  }
+
+  .status {
+    top: 23%;
+  }
+
+  .controls {
+    bottom: 3%;
+  }
+
+  button {
+    padding: 10px 12px;
+    font-size: 9px;
+  }
+}
+
+
+
